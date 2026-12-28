@@ -1,0 +1,6 @@
+# Editors
+.vscode
+.zed
+
+# Build
+build
