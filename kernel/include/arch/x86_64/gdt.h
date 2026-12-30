@@ -39,7 +39,7 @@ typedef struct {
     gdt_entry_t udata;
     gdt_entry_t ucode;
     tss_entry_t tss;
-} __attribute__((packed)) gdd_t;
+} __attribute__((packed)) gdt_t;
 
 typedef struct {
     uint16_t    limit;

@@ -1,5 +1,5 @@
 #include <arch/x86_64/gdt.h>
 
-void init_early() {
+void arch_init_early() {
 
 }
