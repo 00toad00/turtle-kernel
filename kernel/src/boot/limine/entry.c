@@ -8,10 +8,20 @@ extern volatile struct limine_rsdp_request limine_rsdp_req;
 extern volatile struct limine_framebuffer_request limine_fb_req;
 extern volatile struct limine_memmap_request limine_mmap_req;
 extern volatile struct limine_executable_address_request limine_kernel_base_req;
-
 extern void main(bootinfo *binfo);
 
 static bootinfo bi;
+
+static mem_type convert_type(uint64_t t) {
+    switch (t) {
+    case LIMINE_MEMMAP_USABLE:                 return MEM_USABLE;
+    case LIMINE_MEMMAP_BOOTLOADER_RECLAIMABLE: return MEM_BOOT_RECLAIMABLE;
+    case LIMINE_MEMMAP_ACPI_RECLAIMABLE:       return MEM_FW_RECLAIMABLE;
+    case LIMINE_MEMMAP_EXECUTABLE_AND_MODULES: return MEM_KERNEL;
+    case LIMINE_MEMMAP_FRAMEBUFFER:            return MEM_FRAMEBUFFER;
+    default:                                   return MEM_RESERVED;
+    }
+}
 
 void limine_entry(void) {
     memset(&bi, 0, sizeof(bootinfo));
@@ -33,6 +43,19 @@ void limine_entry(void) {
         bi.video.height = limine_fb_req.response->framebuffers[0]->height;
         bi.video.pitch  = limine_fb_req.response->framebuffers[0]->pitch;
         bi.video.bpp    = limine_fb_req.response->framebuffers[0]->bpp;
+    }
+
+    if (limine_mmap_req.response) {
+        bi.hhdm_off = limine_hhdm_req.response->offset;
+        struct limine_memmap_response *mm = limine_mmap_req.response;
+        for (uint64_t i = 0; i < mm->entry_count && i < BOOTINFO_MAX_MMAP; i++) {
+            bi.mmap[i].base   = mm->entries[i]->base;
+            bi.mmap[i].length = mm->entries[i]->length;
+            bi.mmap[i].type   = convert_type(mm->entries[i]->type);
+            bi.mmap_count++;
+        }
+    } else {
+        while (1);
     }
 
     main(&bi);
