@@ -47,3 +47,12 @@ typedef struct {
 } __attribute__((packed)) gdtr_t;
 
 void gdt_load(gdtr_t *g, uint16_t cs, uint16_t ds);
+void gdt_init(gdt_t *gdt);
+void tss_load(uint16_t sel);
+void tss_init(gdt_t *gdt, tss_t *tss);
+void tss_set_stack(tss_t *tss, int n, void *ist);
+
+extern gdt_t bsp_gdt;
+extern gdtr_t bsp_gdt_descriptor;
+extern tss_t bsp_tss;
+extern uint8_t bsp_ist_stacks[7][4*1024];

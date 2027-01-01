@@ -6,7 +6,7 @@ idtr_t idt_descriptor = {
     .limit = sizeof(idt) - 1
 };
 
-void load_idt(idtr_t *idtr) {
+void idt_load(idtr_t *idtr) {
     asm volatile("lidt (%0)" :: "r"(idtr) : "memory");
 }
 

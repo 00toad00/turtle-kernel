@@ -21,7 +21,7 @@ typedef struct {
     uint64_t    base;
 } __attribute__((packed)) idtr_t;
 
-void load_idt(idtr_t *idtr);
+void idt_load(idtr_t *idtr);
 void idt_set_gate(int vec, void *handler, uint8_t attr, uint8_t ist);
 
 extern idt_entry_t idt[256];
