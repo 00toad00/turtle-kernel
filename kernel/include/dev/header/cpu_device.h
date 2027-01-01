@@ -1,9 +1,8 @@
 #pragma once
 
+#include <stdbool.h>
 #include <dev/device.h>
 #include <arch/common/arch_cpu.h>
-
-#define MAX_CPUS
 
 typedef struct {
     device      *dev;
