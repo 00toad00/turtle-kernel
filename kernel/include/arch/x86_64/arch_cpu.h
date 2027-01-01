@@ -9,8 +9,5 @@ typedef struct {
     uint32_t    apic_id;
     uint32_t    acpi_uid;
 
-    gdt_t       gdt;
-    tss_t       tss;
-
-    void        *ist_stack[3];
+    gdt_t       *gdt;
 } arch_cpu;
